@@ -1,1 +1,7 @@
 # we can store all the environment variables in a .env file and ignore it in git
+.env
+.env.*
+node_modules/
+dist/
+dist-ssr/
+*.log

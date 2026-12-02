@@ -1,91 +1,75 @@
 
-import Home from './Home.jsx'
+// import Home from './Home.jsx'
+// import './App.css'
+
+// import Counter from './Hooks/UseState/Counter.jsx'
+
+
+// function App() {
+
+
+//   return (
+//     <>
+//       <Counter />
+//       <Score />
+//     </> 
+//   )
+// }
+// export default App;
+
+import React from 'react'
 import './App.css'
+import Counter from './Hooks/UseState/Counter.jsx'
+import Score from './Hooks/UseState/Score.jsx'
+import Flipkart from './Component/Flipkart.jsx'
+import { MobileContext } from './Component/MobileContext.js'
+import User from './Hooks/UseEffect/User.jsx'
+import FetchApi from './Component/FetchApi.jsx'
+import Registration from './Component/Registration.jsx'
+import {BrowserRouter, Route, Routes } from 'react-router-dom'
+import Home from './Pages/Home.jsx'
+import About from './Pages/About.jsx'
+import Contact from './Pages/Contact.jsx'
+import Navbar from './Component/Navbar.jsx'
+function App() {
 
-function Players(props) {
-  console.log(props);
+  const mobiles  = ["IQOO Z9 5G" , "OnePlus Nord 3 5G" , "Samsung Galaxy S23 FE 5G" , "Realme GT Neo 6 5G" , "iPhone 15 Pro Max" , "Vivo V29 5G" , "Redmi Note 13 Pro+ 5G" , "Motorola Edge 40 Fusion" , "Oppo Reno 11 Pro+ 5G" , "Nothing Phone (2)"];
   return (
     <>
-      <h1>This is Players Component</h1>
-      <h2>Player Name : {props.obj.name}</h2>
-      <h2>Player Age : {props.obj.age}</h2>
-      <h2>Player College : {props.obj.college}</h2>
-    </> 
-  )
-}
-
-function Data(props) {
-  console.log(props);
-  return (
-    <>
-      <h1>This is Data Component</h1>
-      <h2>College Name : {props.college}</h2>
-    </>
-  )
-}
-
-
-function Employees(props) {
-  return (
-    <div>
-      <h1>Employees List</h1>
-
-      <div className="employees-grid">
-        {props.data.map((item, index) => (
-          <div key={index} className="employee">
-            <h3>{item.name}</h3>
-            
-            <p className="employee-info">
-              <span>Age</span>
-              <span className="badge">{item.age} yrs</span>
-            </p>
-
-            <p className="employee-info">
-              <span>College</span>
-              <span className="badge">{item.college}</span>
-            </p>
-          </div>
-        ))}
+      <div>
+        <h1 className="text-center bold">Welcome to App Component</h1>
       </div>
-    </div>
+
+      <div>
+        {/* <Flipkart obj = {mobile}/> */}
+      </div>
+
+
+      {/* Prop Drilling -> useContext Hook */}
+
+      <MobileContext.Provider value={mobiles}>
+        <Flipkart />
+      </MobileContext.Provider>
+
+      {/* <div>
+        <Registration />
+      </div> */}
+
+      {/* <User />
+      <FetchApi/> */}
+
+
+      {/* <BrowserRouter>
+      <Navbar />
+        <Routes>
+          <Route path='/home' element={<Home />} />
+          <Route path='/about' element={<About />} />
+          <Route path='/contact' element={<Contact />} />
+        </Routes>
+      </BrowserRouter> */}
+
+    </>
   );
 }
 
-function App() {
-
-  let details = {
-    name : "Tamil",
-    age : 22,
-    college : "SECE College"
-  }
-
-  let employees = [
-    {
-      name : "Tamil",
-      age : 22,
-      college : "SECE College"
-    },
-    {
-      name : "Saran",
-      age : 69,
-      college : "SECE College"
-    },
-    {
-      name : "Nishanth",
-      age : 96,
-      college : "SECE College"
-    }
-  ]
-
-  return (
-    <>
-      <h1>This is APP Component</h1>
-      {/* <h2>Js File</h2>  */}
-      {/* <Home name = "Tamil" age = "22" college = "SECE College"/> */}
-      {/* <Data college = "SECE" /> */}
-      <Players obj = {details} />
-      <Employees data = {employees} />
-    </> 
-  )
-}
 export default App;
