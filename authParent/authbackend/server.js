@@ -5,6 +5,10 @@ const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/auth.routes");
+const aiRoutes = require("./routes/ai.routes");
+
+// const connectAi = require("./config/gemini");
+
 
 dotenv.config();
 
@@ -21,9 +25,11 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/auth",authRoutes);
+app.use("/api/ai", aiRoutes);
 
 
 connectDB();
+// connectAi();
 
 app.get("/" , (req,res) => {
     res.status(200).json({

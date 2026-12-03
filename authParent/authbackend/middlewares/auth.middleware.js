@@ -4,6 +4,7 @@ const authMiddleware = (req,res,next) => {
 
     try{
         const token = req.cookies.token;
+        // console.log("Token from cookie : " , token);
         if(!token){
             return res.status(401).json({
                 message : "AAccess denied. Please Loging first"
