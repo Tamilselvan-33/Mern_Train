@@ -224,7 +224,7 @@ console.log("Deep copy work for even nested objects");
 
 let deep_copied_data_of_emp = JSON.parse(JSON.stringify(emp));
 deep_copied_data_of_emp.companies.c1 = "Saran's Company";
-console.log(emp);
+console.log(emp);  
 console.log(deep_copied_data_of_emp);
 
 // just stringfy it and then unpack it
